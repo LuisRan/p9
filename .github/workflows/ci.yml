@@ -41,3 +41,11 @@ jobs:
         run: ./gradlew :shared:jvmTest :mobile:assembleDebug :wear:assembleDebug
       - name: Test relay
         run: node --test relay/server.test.mjs
+      - name: Attach debug APKs
+        uses: actions/upload-artifact@v7
+        with:
+          name: confirmacion-campus-debug
+          path: |
+            mobile/build/outputs/apk/debug/mobile-debug.apk
+            wear/build/outputs/apk/debug/wear-debug.apk
+          if-no-files-found: error

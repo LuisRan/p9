@@ -9,13 +9,15 @@ const validDate = (value) => Number.isSafeInteger(value) && value > 0 && value <
 const issue = (status, message) => Object.assign(new Error(message), { status });
 
 async function readBody(request) {
-  let body = '';
+  const chunks = [];
+  let size = 0;
   for await (const chunk of request) {
-    body += chunk;
-    if (body.length > 4096) throw issue(413, 'Payload too large');
+    size += chunk.length;
+    if (size > 4096) throw issue(413, 'Payload too large');
+    chunks.push(chunk);
   }
   try {
-    return JSON.parse(body);
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
   } catch {
     throw issue(400, 'Invalid JSON');
   }

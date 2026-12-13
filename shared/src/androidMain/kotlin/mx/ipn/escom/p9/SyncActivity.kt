@@ -113,6 +113,7 @@ abstract class SyncActivity : Activity() {
         .format(Date(value))
 
     protected fun readableError(error: Exception): String = when ((error as? HttpError)?.status) {
+        400 -> "Revisa los datos enviados (400)."
         401 -> "Acceso rechazado (401). Revisa la clave o inicia sesión de nuevo."
         404 -> "Aviso no disponible para esta cuenta (404)."
         409 -> "El servidor conservó la confirmación anterior (409)."

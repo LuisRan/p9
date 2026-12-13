@@ -6,7 +6,7 @@ App de Wear OS para confirmar una actividad sin el teléfono y app Android para 
 
 ## Ejecutar la app individual
 
-Requisitos: JDK 21, SDK Android 36, herramientas de plataforma y Node.js 22 o posterior. Usa un AVD Android y un AVD Wear OS 4 o posterior. Los dos APKs se compilan desde la raíz:
+Requisitos: JDK 21, SDK Android 36, herramientas de plataforma y Node.js 22 o posterior. Usa un AVD Android y un AVD Wear OS 4 o posterior. Puedes descargar los APKs de depuración del artefacto `confirmacion-campus-debug` de un [CI exitoso](https://github.com/LuisRan/p9/actions/workflows/ci.yml). También puedes compilarlos desde la raíz:
 
 ```sh
 ./gradlew :shared:jvmTest :mobile:assembleDebug :wear:assembleDebug
@@ -31,7 +31,7 @@ node relay/server.mjs
 
 ## Integración con Práctica 7
 
-Usa la rama o versión con la confirmación Wear OS del [repositorio P7](https://github.com/LuisRan/p7). Prepara el modo autohospedado y envía un aviso a una cuenta de prueba mediante Aviso Campus. Para la demo local puedes arrancar la API de P7 con una base independiente:
+Usa `main` del [repositorio P7](https://github.com/LuisRan/p7), que incluye la [confirmación Wear OS](https://github.com/LuisRan/p7/pull/6). Prepara el modo autohospedado y envía un aviso a una cuenta de prueba mediante Aviso Campus. Para la demo local puedes arrancar la API de P7 con una base independiente:
 
 ```sh
 # Desde un clon de P7

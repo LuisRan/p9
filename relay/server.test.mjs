@@ -26,7 +26,7 @@ test('relay protects state, deduplicates and restores the exchange after restart
   try {
     await start();
     assert.equal((await request('state', null, 'incorrect'))[0], 401);
-    const notice = { id: randomUUID(), version: 1, createdAt: Date.now(), title: 'Biblioteca' };
+    const notice = { id: randomUUID(), version: 1, createdAt: Date.now(), title: 'Horario de evaluación' };
     assert.deepEqual(await request(`requests/${notice.id}`, notice), [200, notice]);
     const event = { id: randomUUID(), version: 1, source: 'wear-os', occurredAt: Date.now(), requestId: notice.id };
     const path = `events/${event.id}`;

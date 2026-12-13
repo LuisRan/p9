@@ -191,6 +191,7 @@ class PhoneActivity : SyncActivity() {
                     prefs.edit().putString("campusServer", address).apply()
                     runOnUiThread {
                         campusInfo = "Sesión activa. Elige un aviso para enviarlo."
+                        activity.text = ""
                         renderCampus()
                     }
                 }
@@ -206,6 +207,7 @@ class PhoneActivity : SyncActivity() {
                 if (pending.isEmpty()) {
                     activity.text = "No hay avisos sin confirmar."
                 } else {
+                    activity.text = ""
                     AlertDialog.Builder(this).setTitle("Enviar al reloj")
                         .setItems(pending.map { it.title }.toTypedArray()) { _, index -> sendNotice(account, pending[index]) }
                         .setNegativeButton("Cancelar", null).show()
@@ -230,6 +232,7 @@ class PhoneActivity : SyncActivity() {
         val account = currentSession() ?: return
         setSession(null)
         campusInfo = "Sesión cerrada. Inicia sesión para sincronizar con P7."
+        activity.text = ""
         renderCampus()
         worker.execute { runCatching { account.client.request("/v1/auth/logout", "POST") } }
     }
@@ -290,6 +293,7 @@ class PhoneActivity : SyncActivity() {
                         latest.acknowledgedAt != null -> "${latest.request.title}\nConfirmado en P7 · ${date(java.time.Instant.parse(latest.acknowledgedAt).toEpochMilli())}"
                         else -> "${latest.request.title}\nEnviado al reloj · esperando confirmación"
                     }
+                    if (latest?.acknowledgedAt != null) activity.text = ""
                     renderCampus()
                 }
             } catch (error: Exception) {
