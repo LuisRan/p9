@@ -1,37 +1,50 @@
-# Práctica 9 · Aplicación para un vestible
+# Confirmación Campus · Práctica 9
 
-## Español
+App de Wear OS para confirmar una actividad sin el teléfono y app Android para consultar la fecha y el estado del registro. La integración con Aviso Campus permite enviar un aviso de Práctica 7 al reloj y guardar su confirmación en el historial de la cuenta.
 
-### Aplicación individual
+[English](README.en.md) · [Enunciado](<Práctica 09 - Aplicación para un vestible - 2027-1.md>) · [Arquitectura y contrato](<README for IAS/README.md>) · [Matriz de pruebas](evidence/README.md) · [Sprint y autoría](<README for IAS/sprint.md>)
 
-Implementación pendiente. Consulta el [enunciado de la práctica](Práctica%2009%20-%20Aplicación%20para%20un%20vestible%20-%202027-1.md).
+## Ejecutar la app individual
 
-### Integración en equipo
+Requisitos: JDK 21, SDK Android 36, herramientas de plataforma y Node.js 22 o posterior. Usa un AVD Android y un AVD Wear OS 4 o posterior. Los dos APKs se compilan desde la raíz:
 
-Implementación pendiente. La práctica requiere extender un proyecto previo con una acción del vestible.
+```sh
+./gradlew :shared:jvmTest :mobile:assembleDebug :wear:assembleDebug
+node --test relay/server.test.mjs
+adb devices
+adb -s <telefono> install -r mobile/build/outputs/apk/debug/mobile-debug.apk
+adb -s <reloj> install -r wear/build/outputs/apk/debug/wear-debug.apk
+```
 
-### Pull requests y CI
+Arranca el relé en la máquina de desarrollo. Guarda la clave fuera de Git y reutilízala cuando reinicies el relé junto con la misma base SQLite.
 
-Abre una rama por tarea desde `main` actualizada y vincula el issue en el PR. Escribe el título y la descripción en inglés. Registra el problema, el cambio, los pasos de prueba y la evidencia. Solicita la revisión de otra persona e integra con su aprobación y el check de CI en verde. Consulta la [guía de QA](08_QA%20en%20Pull%20Requests.md).
+```sh
+export P9_RELAY_KEY="$(openssl rand -hex 24)"
+node relay/server.mjs
+```
 
-GitHub Actions revisa los espacios en blanco y los marcadores de conflicto del cambio propuesto. Para repetir la revisión desde tu rama, ejecuta `git fetch origin` y luego `git diff --check origin/main...HEAD`. Las pruebas móviles y del vestible se incorporarán cuando exista código de la app.
+1. Abre **Confirmación** en el reloj y **Confirmación Campus** en el móvil. En cada app abre **Configurar relé**. Usa `http://10.0.2.2:8790` en los emuladores Android y la misma clave en ambos.
+2. En el reloj elige **Confirmar demo**. En el móvil comprueba origen, fecha, estado y última sincronización. Si el registro supera 24 horas, se muestra como antiguo.
+3. Detén el relé. Pulsa **Confirmar demo**, cierra y vuelve a abrir la app del reloj. El registro queda en el dispositivo y aparece como pendiente. En el teléfono se conserva la copia local con su fecha original. Vuelve a levantar el relé con la misma clave y base y deja abiertas ambas apps para que reintenten.
+4. En Wear OS gira la corona o usa la simulación **Rotary input** del emulador. El gesto desplaza la vista e incrementa el indicador. También puedes desplazarte con el dedo. La corona no requiere un permiso en tiempo de ejecución.
+5. En el móvil comprueba los temas guinda y azul y los modos claro y oscuro desde **Apariencia**.
 
-Codex ayudó a redactar el workflow, la plantilla y este README. La validación local usa `actionlint` y `git diff --check`.
+## Integración con Práctica 7
 
-## English
+Usa la rama o versión con la confirmación Wear OS del [repositorio P7](https://github.com/LuisRan/p7). Prepara el modo autohospedado y envía un aviso a una cuenta de prueba mediante Aviso Campus. Para la demo local puedes arrancar la API de P7 con una base independiente:
 
-### Individual app
+```sh
+# Desde un clon de P7
+npm --prefix backend ci
+export AVISO_DB="$PWD/demo-wear.sqlite"
+node backend/hosted.js
+```
 
-Implementation pending. See the [practice brief](Práctica%2009%20-%20Aplicación%20para%20un%20vestible%20-%202027-1.md).
+1. En Confirmación Campus, entra a P7 con la cuenta destinataria. El emulador usa `http://10.0.2.2:8787`; para otro entorno usa una URL HTTPS.
+2. Pulsa **Elegir aviso para el reloj** y selecciona un aviso. Con el relé activo el título aparece en el reloj. Pulsa **Confirmar aviso**.
+3. El teléfono guarda la confirmación en P7 usando su sesión. Verifica **Confirmado en P7** y abre el detalle del aviso en la app Aviso Campus.
+4. Para comprobar el rechazo de permisos y el reintento de la misma confirmación, ejecuta desde P7 `node --test backend/test/hosted-wear.test.js`. La cuenta que carece de la entrega recibe 404 y una solicitud sin sesión recibe 401.
 
-### Team integration
+## Contribución
 
-Implementation pending. The assignment requires extending a previous project with a wearable action.
-
-### Pull requests and CI
-
-Create a branch per task from up-to-date `main` and link the issue in the PR. Write the title and description in English. Record the problem, change, test steps, and evidence. Ask another person to review the PR and merge after their approval and a passing CI check. See the [QA guide](08_QA%20en%20Pull%20Requests.md).
-
-GitHub Actions checks the proposed changes for whitespace errors and conflict markers. To repeat the check from your branch, run `git fetch origin` and then `git diff --check origin/main...HEAD`. Mobile and wearable tests will be added when app code is available.
-
-Codex helped write the workflow, the template, and this README. Local validation uses `actionlint` and `git diff --check`.
+Abre una rama por tarea desde `main`, vincula el issue y documenta problema, cambio, pruebas y evidencia en inglés en el PR. Pide revisión de otra persona y conserva los checks en verde. GitHub Actions comprueba el diff, compila ambos APKs y ejecuta pruebas de Kotlin y del relé. Consulta la [guía de QA](08_QA%20en%20Pull%20Requests.md).

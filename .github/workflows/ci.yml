@@ -1,6 +1,9 @@
 name: CI
 
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -8,6 +11,7 @@ permissions:
 jobs:
   diff-check:
     name: Check proposed changes
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the PR merge commit
@@ -18,3 +22,22 @@ jobs:
 
       - name: Check whitespace and conflict markers
         run: git diff --check HEAD^1 HEAD
+
+  build:
+    name: Build Android, Wear OS and test the relay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Build both apps and test shared Kotlin
+        run: ./gradlew :shared:jvmTest :mobile:assembleDebug :wear:assembleDebug
+      - name: Test relay
+        run: node --test relay/server.test.mjs
