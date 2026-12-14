@@ -2,7 +2,7 @@
 
 App de Wear OS para confirmar una actividad sin el teléfono y app Android para consultar la fecha y el estado del registro. La integración con Aviso Campus permite enviar un aviso de Práctica 7 al reloj y guardar su confirmación en el historial de la cuenta.
 
-[English](README.en.md) · [Enunciado](<Práctica 09 - Aplicación para un vestible - 2027-1.md>) · [Arquitectura y contrato](<README for IAS/README.md>) · [Matriz de pruebas](evidence/README.md) · [Sprint y autoría](<README for IAS/sprint.md>)
+[English](README.en.md) · [Enunciado](<Práctica 09 - Aplicación para un vestible - 2027-1.md>) · [Arquitectura y contrato](<README for IAS/README.md>) · [Matriz de pruebas](evidence/README.md) · [Sprint y autoría](<README for IAS/sprint.md>) · [Tablero del sprint](https://github.com/users/LuisRan/projects/1)
 
 ## Ejecutar la app individual
 
