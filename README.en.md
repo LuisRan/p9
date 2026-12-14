@@ -2,7 +2,7 @@
 
 Use the Wear OS app to confirm an activity on the watch. The Android companion shows the source, event date, status, and last successful sync. With the [Practice 7 project](https://github.com/LuisRan/p7) in self-hosted mode, send an account notice to the watch and record its acknowledgement in the inbox.
 
-[Spanish setup](README.md) · [Architecture and protocol](<README for IAS/README.md>) · [Test matrix and evidence](evidence/README.md)
+[Spanish setup](README.md) · [Architecture and protocol](<README for IAS/README.md>) · [Test matrix and evidence](evidence/README.md) · [Sprint board](https://github.com/users/LuisRan/projects/1)
 
 ## Setup
 
